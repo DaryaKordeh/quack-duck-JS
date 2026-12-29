@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quack 🦆 — اردک دیباگر</title>
+<meta name="description" content="A rubber duck debugger that asks Socratic questions. No AI, no API, no backend.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦆</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Quack</h1>
+  <nav>
+    <button id="langBtn" type="button"></button>
+    <button id="soundBtn" type="button"></button>
+    <button id="themeBtn" type="button"></button>
+  </nav>
+</header>
+
+<main>
+  <section class="pond">
+    <p class="bubble" id="bubble" aria-live="polite"></p>
+    <button class="duck" id="duck" type="button" aria-label="Quack">
+      <svg viewBox="0 0 220 190" aria-hidden="true">
+        <path class="body" d="M22 108c14 6 30 4 42-4 8-6 14-10 26-10-14-10-20-24-20-40 0-27 22-46 48-46s46 20 46 46c0 14-5 24-14 33 24 6 36 20 36 39 0 34-36 52-84 52-52 0-88-28-80-70z"/>
+        <path class="wing" d="M70 130c20-14 56-14 80 0-6 24-24 34-44 34-19 0-33-12-36-34z"/>
+        <path class="beak" d="M160 48c18-2 36 4 46 14-8 12-30 16-48 8z"/>
+        <circle class="eye" cx="134" cy="44" r="8"/><circle class="glint" cx="137" cy="41" r="2.5"/>
+      </svg>
+    </button>
+    <div class="water" aria-hidden="true"></div>
+    <dl class="stats">
+      <div><dt data-t="solved"></dt><dd id="sSolved"></dd></div>
+      <div><dt data-t="streak"></dt><dd id="sStreak"></dd></div>
+      <div><dt data-t="avg"></dt><dd id="sAvg"></dd></div>
+      <div><dt data-t="rank"></dt><dd id="sRank"></dd></div>
+    </dl>
+  </section>
+
+  <section class="desk">
+    <ol id="chat" class="chat"></ol>
+    <div id="confirm" class="confirm" hidden>
+      <span data-t="confirmQ"></span>
+      <button id="yesBtn" type="button" class="primary" data-t="yes"></button>
+      <button id="noBtn" type="button" data-t="no"></button>
+    </div>
+    <label for="input" class="sr" data-t="inputLabel"></label>
+    <textarea id="input" rows="3" dir="auto"></textarea>
+    <div class="actions">
+      <button id="sendBtn" type="button" class="primary" data-t="send"></button>
+      <button id="hintBtn" type="button" data-t="hint"></button>
+      <button id="skipBtn" type="button" data-t="skip"></button>
+      <button id="solveBtn" type="button" data-t="solve"></button>
+      <button id="copyBtn" type="button" data-t="copy"></button>
+      <button id="newBtn" type="button" data-t="newBug"></button>
+    </div>
+  </section>
+
+  <aside>
+    <h2 data-t="journal"></h2>
+    <input id="search" type="search" dir="auto">
+    <ul id="journal"></ul>
+    <div class="actions">
+      <button id="exportBtn" type="button" data-t="export"></button>
+      <button id="importBtn" type="button" data-t="import"></button>
+      <input id="file" type="file" accept=".json" hidden>
+    </div>
+  </aside>
+</main>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
